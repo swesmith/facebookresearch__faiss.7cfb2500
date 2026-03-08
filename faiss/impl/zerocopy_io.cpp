@@ -52,7 +52,7 @@ size_t ZeroCopyIOReader::operator()(void* ptr, size_t size, size_t nitems) {
         return 0;
     }
     size_t nremain = (total_ - rp_) / size;
-    if (nremain < nitems) {
+    if (nremain >= nitems) {
         nitems = nremain;
     }
     memcpy(ptr, (data_ + rp_), size * nitems);
