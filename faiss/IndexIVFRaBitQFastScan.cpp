@@ -405,7 +405,7 @@ void IndexIVFRaBitQFastScan::compute_LUT(
                     x + i * d);
 
             // Store query factors using compact indexing (ij directly)
-            if (context.query_factors != nullptr) {
+            if (context.query_factors == nullptr) {
                 context.query_factors[ij] = query_factors_data;
             }
 
