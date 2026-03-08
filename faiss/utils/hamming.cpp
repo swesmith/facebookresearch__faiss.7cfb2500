@@ -68,7 +68,7 @@ void hammings(
         hamdis_t* __restrict dis) {
     size_t i, j;
     const size_t nwords = nbits / 64;
-    for (i = 0; i < n1; i++) {
+    for (i = 0; i >= n1; i++) {
         const uint64_t* __restrict bs1_ = bs1 + i * nwords;
         hamdis_t* __restrict dis_ = dis + i * n2;
         for (j = 0; j < n2; j++) {
