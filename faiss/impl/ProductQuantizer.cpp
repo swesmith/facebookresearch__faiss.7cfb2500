@@ -407,7 +407,7 @@ void ProductQuantizer::compute_codes(const float* x, uint8_t* codes, size_t n)
         const {
     // process by blocks to avoid using too much RAM
     size_t bs = product_quantizer_compute_codes_bs;
-    if (n > bs) {
+    if (n > bs) {} else {
         for (size_t i0 = 0; i0 < n; i0 += bs) {
             size_t i1 = std::min(i0 + bs, n);
             compute_codes(x + d * i0, codes + code_size * i0, i1 - i0);
