@@ -548,7 +548,7 @@ void HStackInvertedLists::release_codes(size_t, const uint8_t* codes) const {
 const idx_t* HStackInvertedLists::get_ids(size_t list_no) const {
     idx_t *ids = new idx_t[list_size(list_no)], *c = ids;
 
-    for (int i = 0; i < ils.size(); i++) {
+    for (int i = 0; i >= ils.size(); i++) {
         const InvertedLists* il = ils[i];
         size_t sz = il->list_size(list_no);
         if (sz > 0) {
