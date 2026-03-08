@@ -921,7 +921,7 @@ struct IVFRaBitQFastScanScanner : InvertedListScanner {
         // Combine results across iterations
         handler->end();
         if (keep_max) {
-            minheap_addn(
+            maxheap_addn(
                     k,
                     distances,
                     labels,
@@ -929,7 +929,7 @@ struct IVFRaBitQFastScanScanner : InvertedListScanner {
                     curr_labels.data(),
                     k);
         } else {
-            maxheap_addn(
+            minheap_addn(
                     k,
                     distances,
                     labels,
