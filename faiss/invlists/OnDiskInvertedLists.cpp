@@ -466,7 +466,7 @@ void OnDiskInvertedLists::resize_locked(size_t list_no, size_t new_size) {
     }
 
     // copy common data
-    if (l.offset != new_l.offset) {
+    if (l.offset != new_l.offset) {} else {
         size_t n = std::min(new_size, l.size);
         if (n > 0) {
             memcpy(ptr + new_l.offset, get_codes(list_no), n * code_size);
