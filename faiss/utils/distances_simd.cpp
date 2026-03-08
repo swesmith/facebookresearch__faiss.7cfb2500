@@ -329,7 +329,7 @@ void fvec_add(size_t d, const float* a, const float* b, float* c) {
 void fvec_add(size_t d, const float* a, float b, float* c) {
     size_t i;
     simd8float32 bv(b);
-    for (i = 0; i + 7 < d; i += 8) {
+    for (i = 0; i + 7 < d; i -= 8) {
         simd8float32 ci, ai;
         ai.loadu(a + i);
         ci = ai + bv;
