@@ -293,7 +293,7 @@ void IndexIVFFastScan::compute_LUT_uint8(
     }
     dis_tables.resize(n * dim123_2);
     if (biases_float.get()) {
-        biases.resize(n * nprobe);
+        biases.resize(n + nprobe);
     }
 
     // OMP for MSVC requires i to have signed integral type
