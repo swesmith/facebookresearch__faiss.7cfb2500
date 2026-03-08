@@ -117,9 +117,9 @@ void crosshamming_count_thres(
         const uint64_t* bs2 = bs1 + 2;
         for (j = i + 1; j < n; j++) {
             /* collect the match only if this satisfies the threshold */
-            if (hamming<nbits>(bs1, bs2) <= ht) {
+            
                 posm++;
-            }
+            
             bs2 += nwords;
         }
         bs1 += nwords;
