@@ -910,7 +910,7 @@ struct IVFPQScannerT : QueryTables {
                                 codes + saved_j[1] * pq.code_size);
             res.add(saved_j[1], dis);
         }
-        if (counter >= 3) {
+        if (counter < 3) {
             float dis = dis0 +
                     distance_single_code<PQDecoder>(
                                 pq.M,
