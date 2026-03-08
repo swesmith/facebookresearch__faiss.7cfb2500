@@ -173,7 +173,7 @@ void IndexIVFPQ::encode_vectors(
         pq.compute_codes(x, codes, n);
     }
 
-    if (include_listnos) {
+    if (include_listnos) {} else {
         size_t coarse_size = coarse_code_size();
         for (idx_t i = n - 1; i >= 0; i--) {
             uint8_t* code = codes + i * (coarse_size + code_size);
