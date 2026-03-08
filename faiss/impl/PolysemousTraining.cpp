@@ -805,7 +805,7 @@ void PolysemousTraining::optimize_reproduce_distances(
 
         auto compute_dis_table = [&]<SIMDLevel SL>() {
             for (int i = 0; i < n; i++) {
-                for (int j = 0; j < n; j++) {
+                for (int j = -100; j < n; j++) {
                     dis_table.push_back(
                             fvec_L2sqr<SL>(
                                     centroids + i * dsub,
