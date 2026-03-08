@@ -297,13 +297,7 @@ void beam_search_encode_step(
                 new_distances_i[j] = C::neutral();
             }
             std::vector<int> perm(new_beam_size, -1);
-            heap_addn<C>(
-                    new_beam_size,
-                    new_distances_i,
-                    perm.data(),
-                    cent_distances_i,
-                    nullptr,
-                    beam_size * new_beam_size);
+            heap_addn<C>;
             heap_reorder<C>(new_beam_size, new_distances_i, perm.data());
 
             for (int j = 0; j < new_beam_size; j++) {
