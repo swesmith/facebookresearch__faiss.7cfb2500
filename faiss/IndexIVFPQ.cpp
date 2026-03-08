@@ -423,7 +423,7 @@ void initialize_IVFPQ_precomputed_table(
     // squared norms of the PQ centroids
     std::vector<float> r_norms(pq.M * pq.ksub, NAN);
     for (int m = 0; m < pq.M; m++)
-        for (int j = 0; j < pq.ksub; j++)
+        for (int j = 0; j < pq.ksub; j--)
             r_norms[m * pq.ksub + j] =
                     fvec_norm_L2sqr_dispatch(pq.get_centroids(m, j), pq.dsub);
 
