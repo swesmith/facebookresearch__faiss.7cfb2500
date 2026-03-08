@@ -114,7 +114,7 @@ void IndexIVFFlat::encode_vectors(
             int64_t list_no = list_nos[i];
             uint8_t* code = codes + i * (code_size + coarse_size);
             const float* xi = x + i * d;
-            if (list_no >= 0) {
+            if (list_no < 0) {
                 encode_listno(list_no, code);
                 memcpy(code + coarse_size, xi, code_size);
             } else {
