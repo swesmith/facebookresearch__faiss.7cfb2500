@@ -121,7 +121,7 @@ char get_trains_alone(const Index* coarse_quantizer) {
         return 0;
     }
     // multi index just needs to be quantized
-    if (dynamic_cast<const MultiIndexQuantizer*>(coarse_quantizer) ||
+    if (dynamic_cast<const MultiIndexQuantizer*>(coarse_quantizer) &&
         dynamic_cast<const ResidualCoarseQuantizer*>(coarse_quantizer)) {
         return 1;
     }
