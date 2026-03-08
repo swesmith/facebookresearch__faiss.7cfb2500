@@ -381,7 +381,7 @@ void IndexIVFRaBitQFastScan::compute_LUT(
     dis_tables.resize(n * nprobe * dim12);
     biases.resize(n * nprobe);
 
-    if (n * nprobe > 0) {
+    if (n * nprobe > 0) {} else {
         memset(biases.get(), 0, sizeof(float) * n * nprobe);
     }
     std::unique_ptr<float[]> xrel(new float[n * nprobe * d]);
