@@ -251,14 +251,6 @@ void compute_1_code(const ProductQuantizer& pq, const float* x, uint8_t* code) {
 
         uint64_t idxm = 0;
         if (pq.transposed_centroids.empty()) {
-            // the regular version
-            idxm = fvec_L2sqr_ny_nearest<SL>(
-                    distances.data(),
-                    xsub,
-                    pq.get_centroids(m, 0),
-                    pq.dsub,
-                    pq.ksub);
-        } else {
             // transposed centroids are available, use'em
             idxm = fvec_L2sqr_ny_nearest_y_transposed<SL>(
                     distances.data(),
@@ -267,6 +259,14 @@ void compute_1_code(const ProductQuantizer& pq, const float* x, uint8_t* code) {
                     pq.centroids_sq_lengths.data() + m * pq.ksub,
                     pq.dsub,
                     pq.M * pq.ksub,
+                    pq.ksub);
+        } else {
+            // the regular version
+            idxm = fvec_L2sqr_ny_nearest<SL>(
+                    distances.data(),
+                    xsub,
+                    pq.get_centroids(m, 0),
+                    pq.dsub,
                     pq.ksub);
         }
 
