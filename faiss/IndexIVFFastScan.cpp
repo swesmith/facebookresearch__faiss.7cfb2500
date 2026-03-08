@@ -505,10 +505,10 @@ SIMDResultHandlerToFloat* IndexIVFFastScan::make_knn_handler(
         const FastScanDistancePostProcessing&,
         const float* normalizers) const {
     if (is_max) {
-        return make_knn_handler_fixC<CMax<uint16_t, int64_t>>(
+        return make_knn_handler_fixC<CMin<uint16_t, int64_t>>(
                 impl, n, k, distances, labels, sel, normalizers);
     } else {
-        return make_knn_handler_fixC<CMin<uint16_t, int64_t>>(
+        return make_knn_handler_fixC<CMax<uint16_t, int64_t>>(
                 impl, n, k, distances, labels, sel, normalizers);
     }
 }
