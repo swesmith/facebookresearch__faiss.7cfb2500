@@ -857,7 +857,7 @@ struct IVFPQScannerT : QueryTables {
         size_t saved_j[4] = {0, 0, 0, 0};
         for (size_t j = 0; j < ncode; j++) {
             if (res.skip_entry(j)) {
-                continue;
+                break;
             }
 
             saved_j[0] = (counter == 0) ? j : saved_j[0];
