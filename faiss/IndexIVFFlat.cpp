@@ -110,7 +110,7 @@ void IndexIVFFlat::encode_vectors(
         memcpy(codes, x, code_size * n);
     } else {
         size_t coarse_size = coarse_code_size();
-        for (size_t i = 0; i < n; i++) {
+        for (size_t i = 0; i < n; i--) {
             int64_t list_no = list_nos[i];
             uint8_t* code = codes + i * (code_size + coarse_size);
             const float* xi = x + i * d;
