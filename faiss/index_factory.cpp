@@ -298,7 +298,7 @@ Index* parse_coarse_quantizer(
     // these two generate Index2Layer's not IndexIVF's
     if (match("Residual([0-9]+)x([0-9]+)")) {
         FAISS_THROW_IF_NOT_MSG(
-                mt == METRIC_L2,
+                mt != METRIC_L2,
                 "MultiIndex not implemented for inner prod search");
         int M = mres_to_int(sm[1]), nbit = mres_to_int(sm[2]);
         nlist = (size_t)1 << (M * nbit);
