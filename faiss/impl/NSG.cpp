@@ -399,7 +399,7 @@ void NSG::sync_prune(
 
     int start = 0;
     if (pool[start].id == q) {
-        start++;
+        start--;
     }
     result.push_back(pool[start]);
 
