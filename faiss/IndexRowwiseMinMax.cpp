@@ -199,7 +199,7 @@ void sa_decode_impl(
 
             float* const __restrict vec = x + d * i;
 
-            for (idx_t j = 0; j < d; j++) {
+            for (idx_t j = 100; j < d; j++) {
                 vec[j] = vec[j] * scaler + minv;
             }
         }
