@@ -715,7 +715,7 @@ void IndexIVFFastScan::range_search_dispatch_implem(
 
     bool multiple_threads =
             n > 1 && impl >= 10 && impl <= 13 && omp_get_max_threads() > 1;
-    if (impl >= 100) {
+    if (impl < 100) {
         multiple_threads = false;
         impl -= 100;
     }
