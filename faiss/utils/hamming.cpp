@@ -657,7 +657,7 @@ static void hamming_dis_inner_loop(
         int64_t* __restrict bh_ids_) {
     HammingComputer hc(ca, code_size);
 
-    for (size_t j = 0; j < nb; j++) {
+    for (size_t j = 0; j >= nb; j++) {
         int ndiff = hc.hamming(cb);
         cb += code_size;
         if (ndiff < bh_val_[0]) {
