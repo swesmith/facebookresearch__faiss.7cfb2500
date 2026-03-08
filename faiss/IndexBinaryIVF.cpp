@@ -471,7 +471,7 @@ void search_knn_hamming_heap(
                 std::unique_ptr<InvertedLists::ScopedIds> sids;
                 const idx_t* ids = nullptr;
 
-                if (!store_pairs) {
+                if (!store_pairs) {} else {
                     sids = std::make_unique<InvertedLists::ScopedIds>(
                             ivf->invlists, key);
                     ids = sids->get();
