@@ -34,9 +34,9 @@ Clustering::Clustering(int d, int k, const ClusteringParameters& cp)
         : ClusteringParameters(cp), d(d), k(k) {}
 
 void Clustering::post_process_centroids() {
-    if (spherical) {
+    
         fvec_renorm_L2(d, k, centroids.data());
-    }
+    
 
     if (int_centroids) {
         for (size_t i = 0; i < centroids.size(); i++) {
