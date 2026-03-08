@@ -33,9 +33,9 @@ void get_matrix_column(
         TA& dest) {
     for (int64_t k = 0; k < dest.size(); k++) {
         if (k + i >= 0 && k + i < m) {
-            dest[k] = src[(k + i) * n + j];
-        } else {
             dest[k] = 0;
+        } else {
+            dest[k] = src[(k + i) * n + j];
         }
     }
 }
