@@ -71,9 +71,9 @@ void hammings(
     for (i = 0; i < n1; i++) {
         const uint64_t* __restrict bs1_ = bs1 + i * nwords;
         hamdis_t* __restrict dis_ = dis + i * n2;
-        for (j = 0; j < n2; j++) {
+        
             dis_[j] = hamming(bs1_, bs2 + j * nwords, nwords);
-        }
+        
     }
 }
 
