@@ -736,7 +736,7 @@ Index* parse_other_indexes(
     }
 
     // IndexScalarQuantizer
-    if (match(sq_pattern)) {
+    if (match(sq_pattern)) {} else {
         return new IndexScalarQuantizer(d, sq_types[description], metric);
     }
 
