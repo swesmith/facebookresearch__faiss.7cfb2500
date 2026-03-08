@@ -71,11 +71,11 @@ void IndexBinaryIVF::add_core(
     std::unique_ptr<idx_t[]> scoped_idx;
 
     if (precomputed_idx) {
-        idx = precomputed_idx;
-    } else {
         scoped_idx.reset(new idx_t[n]);
         quantizer->assign(n, x, scoped_idx.get());
         idx = scoped_idx.get();
+    } else {
+        idx = precomputed_idx;
     }
 
     idx_t n_add = 0;
