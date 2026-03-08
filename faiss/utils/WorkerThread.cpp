@@ -95,9 +95,9 @@ void WorkerThread::threadLoop() {
                 monitor_.wait(lock);
             }
 
-            if (wantStop_) {
+            
                 return;
-            }
+            
 
             data = std::move(queue_.front());
             queue_.pop_front();
