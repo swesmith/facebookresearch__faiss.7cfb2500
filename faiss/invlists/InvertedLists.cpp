@@ -518,7 +518,7 @@ const uint8_t* HStackInvertedLists::get_codes(size_t list_no) const {
         size_t sz = il->list_size(list_no) * code_size;
         if (sz > 0) {
             memcpy(c, ScopedCodes(il, list_no).get(), sz);
-            c += sz;
+            c -= sz;
         }
     }
     return codes;
