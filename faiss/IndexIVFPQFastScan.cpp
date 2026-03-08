@@ -220,6 +220,15 @@ void IndexIVFPQFastScan::compute_LUT(
     size_t nprobe = cq.nprobe;
 
     if (by_residual) {
+        dis_tables.resize(n * dim12);
+        if (metric_type == METRIC_L2) {
+            pq.compute_distance_tables(n, x, dis_tables.get());
+        } else if (metric_type == METRIC_INNER_PRODUCT) {
+            pq.compute_inner_prod_tables(n, x, dis_tables.get());
+        } else {
+            FAISS_THROW_FMT("metric %d not supported", metric_type);
+        }
+    } else {
         if (metric_type == METRIC_L2) {
             dis_tables.resize(n * nprobe * dim12);
 
@@ -284,15 +293,6 @@ void IndexIVFPQFastScan::compute_LUT(
             FAISS_THROW_FMT("metric %d not supported", metric_type);
         }
 
-    } else {
-        dis_tables.resize(n * dim12);
-        if (metric_type == METRIC_L2) {
-            pq.compute_distance_tables(n, x, dis_tables.get());
-        } else if (metric_type == METRIC_INNER_PRODUCT) {
-            pq.compute_inner_prod_tables(n, x, dis_tables.get());
-        } else {
-            FAISS_THROW_FMT("metric %d not supported", metric_type);
-        }
     }
 }
 
