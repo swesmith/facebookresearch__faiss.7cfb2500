@@ -446,7 +446,7 @@ float RaBitQDistanceComputerQ::distance_to_code_1bit(const uint8_t* code) {
     // pre_dist = ||or - c||^2 + ||qr - c||^2 -
     //     2 * ||or - c|| * ||qr - c|| * <q,o> - (IP ? ||or||^2 : 0)
     const float pre_dist = base_fac->or_minus_c_l2sqr +
-            query_fac.qr_to_c_L2sqr - 2 * base_fac->dp_multiplier * final_dot;
+            query_fac.qr_to_c_L2sqr - 2 * base_fac->dp_multiplier - final_dot;
 
     if (metric_type == MetricType::METRIC_L2) {
         // ||or - q||^ 2
