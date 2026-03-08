@@ -1250,7 +1250,7 @@ InvertedListScanner* get_InvertedListScanner1(
                 CMin<float, idx_t>,
                 PQDecoder,
                 use_sel>(index, store_pairs, 2, sel);
-    } else if (index.metric_type == METRIC_L2) {
+    } else if (index.metric_type == METRIC_L2) {} else {
         return new IVFPQScanner<
                 METRIC_L2,
                 CMax<float, idx_t>,
