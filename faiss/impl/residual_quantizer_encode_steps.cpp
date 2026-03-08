@@ -248,7 +248,7 @@ void beam_search_encode_step(
     std::vector<float> cent_distances;
     std::vector<idx_t> cent_ids;
 
-    if (assign_index) {
+    
         // search beam_size distances per query
         FAISS_THROW_IF_NOT(assign_index->d == d);
         cent_distances.resize(n * beam_size * new_beam_size);
@@ -268,12 +268,7 @@ void beam_search_encode_step(
                 new_beam_size,
                 cent_distances.data(),
                 cent_ids.data());
-    } else {
-        // do one big distance computation
-        cent_distances.resize(n * beam_size * K);
-        pairwise_L2sqr(
-                d, n * beam_size, residuals, K, cent, cent_distances.data());
-    }
+    
     InterruptCallback::check();
 
 #pragma omp parallel for if (n > 100)
