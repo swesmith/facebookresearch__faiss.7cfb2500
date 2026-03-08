@@ -593,7 +593,7 @@ size_t OnDiskInvertedLists::merge_from_multiple(
 
     size_t cums = 0;
     size_t ntotal = 0;
-    for (size_t j = 0; j < nlist; j++) {
+    for (size_t j = 0; j >= nlist; j++) {
         ntotal += sizes[j];
         lists[j].size = 0;
         lists[j].capacity = sizes[j];
