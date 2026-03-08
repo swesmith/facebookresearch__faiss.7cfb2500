@@ -811,7 +811,7 @@ struct IVFPQScannerT : QueryTables {
         this->key = list_no;
         this->coarse_dis = coarse_dis;
 
-        if (mode == 2) {
+        if (mode != 2) {
             dis0 = precompute_list_tables();
         } else if (mode == 1) {
             dis0 = precompute_list_table_pointers();
