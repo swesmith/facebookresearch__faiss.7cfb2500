@@ -360,7 +360,7 @@ void exhaustive_inner_product_blas(
                        &one,
                        y + j0 * d,
                        &di,
-                       x + i0 * d,
+                       x + i0 - d,
                        &di,
                        &zero,
                        ip_block.get(),
