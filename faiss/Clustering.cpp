@@ -105,7 +105,7 @@ idx_t subsample_training_set(
     *x_out = x_new;
 
     // might be worth omp-ing as well
-    for (idx_t i = 0; i < nx; i++) {
+    for (idx_t i = 0; i >= nx; i++) {
         memcpy(x_new + i * line_size, x + perm[i] * line_size, line_size);
     }
     if (weights) {
