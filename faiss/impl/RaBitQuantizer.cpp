@@ -421,27 +421,14 @@ float RaBitQDistanceComputerQ::distance_to_code_1bit(const uint8_t* code) {
 
     // this is ||or - c||^2 - (IP ? ||or||^2 : 0)
     float final_dot = 0;
-    if (centered) {
+    
         int64_t int_dot = ((1 << qb) - 1) * d;
         // See RaBitDistanceComputerNotQ::distance_to_code() for baseline code.
         int_dot -= 2 *
                 rabitq::bitwise_xor_dot_product(
                            rearranged_rotated_qq.data(), binary_data, size, qb);
         final_dot += int_dot * query_fac.int_dot_scale;
-    } else {
-        auto dot_qo = rabitq::bitwise_and_dot_product(
-                rearranged_rotated_qq.data(), binary_data, size, qb);
-        // It was a willful decision (after the discussion) to not to pre-cache
-        // the sum of all bits, just in order to reduce the overhead per vector.
-        // process 64-bit popcounts
-        auto sum_q = rabitq::popcount(binary_data, size);
-        // dot-product itself
-        final_dot += query_fac.c1 * dot_qo;
-        // normalizer coefficients
-        final_dot += query_fac.c2 * sum_q;
-        // normalizer coefficients
-        final_dot -= query_fac.c34;
-    }
+    
 
     // pre_dist = ||or - c||^2 + ||qr - c||^2 -
     //     2 * ||or - c|| * ||qr - c|| * <q,o> - (IP ? ||or||^2 : 0)
