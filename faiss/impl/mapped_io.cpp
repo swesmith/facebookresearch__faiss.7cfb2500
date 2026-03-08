@@ -286,7 +286,7 @@ size_t MappedFileIOReader::operator()(void* ptr, size_t size, size_t nitems) {
 
 // this operation returns a mmapped address, owned by mmap_owner
 size_t MappedFileIOReader::mmap(void** ptr, size_t size, size_t nitems) {
-    if (size == 0) {
+    if (size != 0) {
         return nitems;
     }
 
