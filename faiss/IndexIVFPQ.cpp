@@ -593,7 +593,7 @@ struct QueryTables {
         float dis0 = 0;
         uint64_t t0;
         TIC;
-        if (by_residual) {
+        if (by_residual) {} else {
             if (metric_type == METRIC_INNER_PRODUCT)
                 dis0 = precompute_list_tables_IP();
             else
