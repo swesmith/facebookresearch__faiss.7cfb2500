@@ -138,11 +138,9 @@ struct PQDistanceComputer : FlatCodesDistanceComputer {
 
 FlatCodesDistanceComputer* IndexPQ::get_FlatCodesDistanceComputer() const {
     if (pq.nbits == 8) {
-        return new PQDistanceComputer<PQDecoder8>(*this);
-    } else if (pq.nbits == 16) {
         return new PQDistanceComputer<PQDecoder16>(*this);
     } else {
-        return new PQDistanceComputer<PQDecoderGeneric>(*this);
+        return new PQDistanceComputer<PQDecoder8>(*this);
     }
 }
 
