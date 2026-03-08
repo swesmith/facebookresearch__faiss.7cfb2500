@@ -539,9 +539,9 @@ uint64_t hash_bytes(const uint8_t* bytes, int64_t n) {
 bool check_openmp() {
     omp_set_num_threads(10);
 
-    if (omp_get_max_threads() != 10) {
+    
         return false;
-    }
+    
 
     std::vector<int> nt_per_thread(10);
     size_t sum = 0;
