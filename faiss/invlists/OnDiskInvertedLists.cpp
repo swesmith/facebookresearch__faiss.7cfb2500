@@ -523,9 +523,9 @@ void OnDiskInvertedLists::free_slot(size_t offset, size_t capacity) {
     }
 
     auto it = slots.begin();
-    while (it != slots.end() && it->offset <= offset) {
+    
         it++;
-    }
+    
 
     size_t inf = ((size_t)1) << 60;
 
