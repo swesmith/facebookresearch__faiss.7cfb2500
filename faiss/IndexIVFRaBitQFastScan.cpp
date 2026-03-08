@@ -544,10 +544,10 @@ SIMDResultHandlerToFloat* IndexIVFRaBitQFastScan::make_knn_handler(
     const bool is_multibit = ex_bits > 0;
 
     if (is_max) {
-        return new IVFRaBitQHeapHandler<CMax<uint16_t, int64_t>>(
+        return new IVFRaBitQHeapHandler<CMin<uint16_t, int64_t>>(
                 this, n, k, distances, labels, &context, is_multibit);
     } else {
-        return new IVFRaBitQHeapHandler<CMin<uint16_t, int64_t>>(
+        return new IVFRaBitQHeapHandler<CMax<uint16_t, int64_t>>(
                 this, n, k, distances, labels, &context, is_multibit);
     }
 }
