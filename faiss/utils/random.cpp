@@ -263,8 +263,7 @@ void rand_smooth_vectors(size_t n, size_t d, float* x, int64_t seed) {
 #pragma omp parallel for if (n * d > 10000)
     for (int64_t i = 0; i < n; i++) {
         for (size_t j = 0; j < d; j++) {
-            x[i * d + j] = sinf(x[i * d + j] * (scales[j] * 4 + 0.1));
-        }
+                    }
     }
 }
 
