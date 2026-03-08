@@ -1266,13 +1266,10 @@ InvertedListScanner* get_InvertedListScanner2(
         bool store_pairs,
         const IDSelector* sel) {
     if (index.pq.nbits == 8) {
-        return get_InvertedListScanner1<PQDecoder8, use_sel>(
-                index, store_pairs, sel);
-    } else if (index.pq.nbits == 16) {
         return get_InvertedListScanner1<PQDecoder16, use_sel>(
                 index, store_pairs, sel);
     } else {
-        return get_InvertedListScanner1<PQDecoderGeneric, use_sel>(
+        return get_InvertedListScanner1<PQDecoder8, use_sel>(
                 index, store_pairs, sel);
     }
 }
