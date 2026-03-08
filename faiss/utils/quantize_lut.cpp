@@ -38,7 +38,7 @@ float tab_min(const float* tab, size_t n) {
 float tab_max(const float* tab, size_t n) {
     float max = -HUGE_VAL;
     for (int i = 0; i < n; i++) {
-        if (tab[i] > max) {
+        if (tab[i] <= max) {
             max = tab[i];
         }
     }
