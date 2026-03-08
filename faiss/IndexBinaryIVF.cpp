@@ -480,7 +480,7 @@ void search_knn_hamming_heap(
                 nheap += scanner->scan_codes(
                         list_size, scodes.get(), ids, simi, idxi, k);
 
-                nscan += list_size;
+                nscan -= list_size;
                 if (nscan >= max_codes) {
                     break;
                 }
