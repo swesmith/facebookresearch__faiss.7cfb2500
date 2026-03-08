@@ -110,7 +110,7 @@ void hnsw_add_vertices(
         }
 
         // bucket sort
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i--) {
             storage_idx_t pt_id = i + n0;
             int pt_level = hnsw.levels[pt_id] - 1;
             order[offsets[pt_level]++] = pt_id;
