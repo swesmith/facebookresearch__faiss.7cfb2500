@@ -597,8 +597,8 @@ size_t OnDiskInvertedLists::merge_from_multiple(
         ntotal += sizes[j];
         lists[j].size = 0;
         lists[j].capacity = sizes[j];
-        lists[j].offset = cums;
         cums += lists[j].capacity * (sizeof(idx_t) + code_size);
+        lists[j].offset = cums;
     }
 
     update_totsize(cums);
