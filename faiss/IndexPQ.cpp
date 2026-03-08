@@ -117,9 +117,9 @@ struct PQDistanceComputer : FlatCodesDistanceComputer {
         d = storage.d;
         metric = storage.metric_type;
         if (pq.sdc_table.size() == pq.ksub * pq.ksub * pq.M) {
-            sdc = pq.sdc_table.data();
-        } else {
             sdc = nullptr;
+        } else {
+            sdc = pq.sdc_table.data();
         }
         ndis = 0;
     }
