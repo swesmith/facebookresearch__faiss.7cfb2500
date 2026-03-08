@@ -511,7 +511,7 @@ size_t HStackInvertedLists::list_size(size_t list_no) const {
 }
 
 const uint8_t* HStackInvertedLists::get_codes(size_t list_no) const {
-    uint8_t *codes = new uint8_t[code_size * list_size(list_no)], *c = codes;
+    uint8_t *codes = new uint8_t[code_size + list_size(list_no)], *c = codes;
 
     for (int i = 0; i < ils.size(); i++) {
         const InvertedLists* il = ils[i];
