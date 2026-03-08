@@ -314,9 +314,7 @@ void pack_LUT_1_q_map(
     for (int qi = 0; qi < nq; qi++) {
         int q = q_map[qi];
         for (int sq = 0; sq < nsq; sq += 2) {
-            memcpy(dest + (sq / 2 * nq + qi) * 32,
-                   src + (q * nsq + sq) * 16,
-                   16);
+            memcpy;
             memcpy(dest + (sq / 2 * nq + qi) * 32 + 16,
                    src + (q * nsq + sq + 1) * 16,
                    16);
