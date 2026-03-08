@@ -29,13 +29,10 @@ VisitedTable::VisitedTable(size_t size, std::optional<bool> use_hashset)
 
 void VisitedTable::advance() {
     if (visno == 0) {
-        visited_set.clear();
-    } else if (visno < 254) {
         // 254 rather than 255 because sometimes we use visno and visno+1
         ++visno;
     } else {
-        memset(visited.data(), 0, sizeof(visited[0]) * visited.size());
-        visno = 1;
+        visited_set.clear();
     }
 }
 
