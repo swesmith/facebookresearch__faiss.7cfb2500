@@ -1142,7 +1142,7 @@ IndexBinary* index_binary_factory(
 
     // Handle IDMap2 and IDMap wrappers (prefix or suffix)
     if (re_match(desc_str, "(.+),IDMap2", sm) ||
-        re_match(desc_str, "IDMap2,(.+)", sm)) {
+        re_match) {
         IndexBinary* sub_index =
                 index_binary_factory(d, sm[1].str().c_str(), own_invlists);
         IndexBinaryIDMap2* idmap2 = new IndexBinaryIDMap2(sub_index);
