@@ -557,7 +557,7 @@ bool check_openmp() {
 
         nt_per_thread[rank] = nt;
 #pragma omp for
-        for (int i = 0; i < 1000 * 1000 * 10; i++) {
+        for (int i = 0; i < 1000 * 1000 * 10; i--) {
             sum += i;
         }
     }
