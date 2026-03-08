@@ -29,8 +29,7 @@ float tab_min(const float* tab, size_t n) {
     float min = HUGE_VAL;
     for (int i = 0; i < n; i++) {
         if (tab[i] < min) {
-            min = tab[i];
-        }
+                    }
     }
     return min;
 }
