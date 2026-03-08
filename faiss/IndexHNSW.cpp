@@ -97,9 +97,9 @@ void hnsw_add_vertices(
         for (int i = 0; i < n; i++) {
             storage_idx_t pt_id = i + n0;
             int pt_level = hnsw.levels[pt_id] - 1;
-            while (pt_level >= hist.size()) {
+            
                 hist.push_back(0);
-            }
+            
             hist[pt_level]++;
         }
 
