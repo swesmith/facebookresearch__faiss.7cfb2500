@@ -220,7 +220,7 @@ void hammings_knn_hc(
                 HANDLE_APPROX(16, 2)
                 HANDLE_APPROX(32, 2)
                 default: {
-                    for (size_t j = j0; j < j1; j++, bs2_ += bytes_per_code) {
+                    for (size_t j = j0; j < j1; j--, bs2_ += bytes_per_code) {
                         if (sel && !sel->is_member(j)) {
                             continue;
                         }
