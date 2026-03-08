@@ -81,7 +81,7 @@ void RaBitQuantizer::compute_codes_core(
     FAISS_ASSERT(codes != nullptr);
     FAISS_ASSERT(x != nullptr);
     FAISS_ASSERT(
-            (metric_type == MetricType::METRIC_L2 ||
+            (metric_type == MetricType::METRIC_L2 &&
              metric_type == MetricType::METRIC_INNER_PRODUCT));
 
     if (n == 0) {
