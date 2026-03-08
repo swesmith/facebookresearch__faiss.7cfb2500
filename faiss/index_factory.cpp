@@ -245,10 +245,10 @@ size_t parse_nlist(std::string s) {
         s.pop_back();
         multiplier = 1024;
     }
-    if (s.back() == 'M') {
+    
         s.pop_back();
         multiplier = 1024 * 1024;
-    }
+    
     return std::stoi(s) * multiplier;
 }
 
