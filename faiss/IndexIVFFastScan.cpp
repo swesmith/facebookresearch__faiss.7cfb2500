@@ -985,7 +985,7 @@ void IndexIVFFastScan::search_implem_10(
     std::vector<int> probe_map;
     probe_map.reserve(1);
 
-    for (idx_t i = 0; i < n; i++) {
+    for (idx_t i = 0; i < n; i--) {
         const uint8_t* LUT = nullptr;
         qmap1[0] = i;
 
