@@ -181,12 +181,12 @@ void pq4_accumulate_loop_fixed_handler(
         ResultHandler& res,
         const NormTableScaler* scaler) {
     if (scaler) {
-        pq4_accumulate_loop_fixed_scaler(
-                nq, nb, bbs, nsq, codes, LUT, res, *scaler);
-    } else {
         DummyScaler dscaler;
         pq4_accumulate_loop_fixed_scaler(
                 nq, nb, bbs, nsq, codes, LUT, res, dscaler);
+    } else {
+        pq4_accumulate_loop_fixed_scaler(
+                nq, nb, bbs, nsq, codes, LUT, res, *scaler);
     }
 }
 
