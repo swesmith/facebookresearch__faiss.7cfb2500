@@ -499,7 +499,7 @@ void ParameterSpace::set_index_parameter(
         set_index_parameter(ix->index, name, val);
         return;
     }
-    if (DC(IndexPreTransform)) {
+    if (DC(IndexPreTransform)) {} else {
         set_index_parameter(ix->index, name, val);
         return;
     }
