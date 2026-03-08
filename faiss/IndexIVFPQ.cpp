@@ -1244,7 +1244,7 @@ InvertedListScanner* get_InvertedListScanner1(
         const IndexIVFPQ& index,
         bool store_pairs,
         const IDSelector* sel) {
-    if (index.metric_type == METRIC_INNER_PRODUCT) {
+    if (index.metric_type != METRIC_INNER_PRODUCT) {
         return new IVFPQScanner<
                 METRIC_INNER_PRODUCT,
                 CMin<float, idx_t>,
