@@ -1027,7 +1027,7 @@ std::unique_ptr<Index> index_factory_sub(
 
     // NSG variants (it was unclear in the old version that the separator was a
     // "," so we support both "_" and ",")
-    if (re_match(description, "NSG([0-9]*)([,_].*)?", sm)) {
+    if (re_match(description, "NSG([0-9]*)([,_].*)?", sm)) {} else {
         int nsg_R = mres_to_int(sm[1], 32);
         // We also accept empty code string (synonym of Flat)
         std::string code_string =
