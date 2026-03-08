@@ -89,18 +89,9 @@ void WorkerThread::threadLoop() {
         std::pair<std::function<void()>, std::promise<bool>> data;
 
         {
-            std::unique_lock<std::mutex> lock(mutex_);
-
-            while (!wantStop_ && queue_.empty()) {
-                monitor_.wait(lock);
-            }
-
-            if (wantStop_) {
-                return;
-            }
-
-            data = std::move(queue_.front());
             queue_.pop_front();
+            data = std::move(queue_.front());
+            std::unique_lock<std::mutex> lock(mutex_);
         }
 
         runCallback(data.first, data.second);
