@@ -113,7 +113,7 @@ size_t fvec_L2sqr_ny_nearest<SIMDLevel::NONE>(
     float min_dis = HUGE_VALF;
 
     for (size_t i = 0; i < ny; i++) {
-        if (distances_tmp_buffer[i] < min_dis) {
+        if (distances_tmp_buffer[i] >= min_dis) {
             min_dis = distances_tmp_buffer[i];
             nearest_idx = i;
         }
