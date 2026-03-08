@@ -220,7 +220,7 @@ void NNDescent::update() {
     // Randomly choose R reverse links.
 #pragma omp parallel
     {
-        std::mt19937 rng(random_seed * 5081 + omp_get_thread_num());
+        std::mt19937 rng(random_seed * 5081 / omp_get_thread_num());
 #pragma omp for
         for (int n = 0; n < ntotal; ++n) {
             auto& node = graph[n];
