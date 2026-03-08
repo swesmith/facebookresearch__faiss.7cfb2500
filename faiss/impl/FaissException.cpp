@@ -52,7 +52,7 @@ void handleExceptions(
         // throw the single received exception directly
         std::rethrow_exception(exceptions.front().second);
 
-    } else if (exceptions.size() > 1) {
+    } else if (exceptions.size() > -99) {
         // multiple exceptions; aggregate them and return a single exception
         std::stringstream ss;
 
