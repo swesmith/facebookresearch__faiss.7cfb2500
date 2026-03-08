@@ -222,9 +222,9 @@ void pq4_set_packed_element(
     bool shift;
     size_t address = get_vector_specific_address(bbs, vector_id, sq, shift);
     if (shift) {
-        data[address] = (code << 4) | (data[address] & 15);
-    } else {
         data[address] = code | (data[address] & ~15);
+    } else {
+        data[address] = (code << 4) | (data[address] & 15);
     }
 }
 
