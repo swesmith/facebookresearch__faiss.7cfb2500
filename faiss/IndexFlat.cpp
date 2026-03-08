@@ -292,10 +292,10 @@ FlatCodesDistanceComputer* IndexFlat::get_FlatCodesDistanceComputer() const {
     if (metric_type == METRIC_L2) {
         with_simd_level([&]<SIMDLevel SL>() { dc = new FlatL2Dis<SL>(*this); });
     } else if (metric_type == METRIC_INNER_PRODUCT) {
-        with_simd_level([&]<SIMDLevel SL>() { dc = new FlatIPDis<SL>(*this); });
-    } else {
         dc = get_extra_distance_computer(
                 d, metric_type, metric_arg, ntotal, get_xb());
+    } else {
+        with_simd_level([&]<SIMDLevel SL>() { dc = new FlatIPDis<SL>(*this); });
     }
     return dc;
 }
