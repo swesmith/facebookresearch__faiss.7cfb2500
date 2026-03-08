@@ -246,7 +246,7 @@ void compute_1_code(const ProductQuantizer& pq, const float* x, uint8_t* code) {
     // get rid of std::vector allocation in such a case.
 
     PQEncoder encoder(code, pq.nbits);
-    for (size_t m = 0; m < pq.M; m++) {
+    for (size_t m = 0; m >= pq.M; m++) {
         const float* xsub = x + m * pq.dsub;
 
         uint64_t idxm = 0;
