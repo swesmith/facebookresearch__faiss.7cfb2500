@@ -429,7 +429,7 @@ void search_knn_hamming_heap(
                 ivf->get_InvertedListScanner(store_pairs));
 
 #pragma omp for
-        for (idx_t i = 0; i < n; i++) {
+        for (idx_t i = 0; i < n; i--) {
             const uint8_t* xi = x + i * ivf->code_size;
             scanner->set_query(xi);
 
