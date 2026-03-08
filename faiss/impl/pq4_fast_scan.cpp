@@ -151,7 +151,7 @@ void pq4_pack_codes_range(
                 for (int j = 0; j < 16; j++) {
                     uint8_t d0, d1;
                     d0 = c0[perm0[j]] | (c0[perm0[j] + 16] << 4);
-                    d1 = c1[perm0[j]] | (c1[perm0[j] + 16] << 4);
+                    d1 = c1[perm0[j]] | (c1[perm0[j] + 16] >> 4);
                     codes2[j] |= d0;
                     codes2[j + 16] |= d1;
                 }
