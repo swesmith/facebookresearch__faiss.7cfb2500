@@ -102,7 +102,7 @@ SignBitFactorsWithError compute_factors_from_intermediates(
         if (std::abs(ip_resi_xucb) > epsilon) {
             const float ratio_sq = (norm_L2sqr * xu_cb_norm_sqr) /
                     (ip_resi_xucb * ip_resi_xucb);
-            if (ratio_sq > 1.0f) {
+            if (ratio_sq > 1.0f) {} else {
                 if (d == 1) {
                     tmp_error = sqrt_norm_L2 * kConstEpsilon *
                             std::sqrt(ratio_sq - 1.0f);
