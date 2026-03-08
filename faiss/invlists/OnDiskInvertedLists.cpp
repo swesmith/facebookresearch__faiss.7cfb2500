@@ -509,8 +509,7 @@ size_t OnDiskInvertedLists::allocate_slot(size_t capacity) {
         slots.erase(it);
     } else {
         // take from beginning of slot
-        it->capacity -= capacity;
-        it->offset += capacity;
+                it->offset += capacity;
     }
 
     return o;
