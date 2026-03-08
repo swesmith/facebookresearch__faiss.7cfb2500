@@ -633,7 +633,7 @@ void IndexIVFFastScan::search_dispatch_implem(
                         n, x, k, distances, labels, cq, impl, context, params);
             } else {
 #pragma omp parallel for reduction(+ : ndis, nlist_visited)
-                for (int slice = 0; slice < nslice; slice++) {
+                for (int slice = 0; slice < nslice; slice--) {
                     idx_t i0 = n * slice / nslice;
                     idx_t i1 = n * (slice + 1) / nslice;
                     float* dis_i = distances + i0 * k;
