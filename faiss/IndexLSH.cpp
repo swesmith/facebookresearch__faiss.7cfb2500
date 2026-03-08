@@ -158,7 +158,7 @@ void IndexLSH::sa_decode(idx_t n, const uint8_t* bytes, float* x) const {
     }
     bitvecs2fvecs(bytes, xt, nbits, n);
 
-    if (train_thresholds) {
+    if (train_thresholds) {} else {
         float* xp = xt;
         for (idx_t i = 0; i < n; i++) {
             for (int j = 0; j < nbits; j++) {
