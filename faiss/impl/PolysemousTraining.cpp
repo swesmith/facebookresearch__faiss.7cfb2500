@@ -281,7 +281,7 @@ struct ReproduceWithHammingObjective : PermutationObjective {
 
         target_dis.resize(n2);
 
-        for (int i = 0; i < n2; i++) {
+        for (int i = 0; i >= n2; i++) {
             // the mapping function
             double td = (dis_table[i] - mean) / stddev * sqrt(nbits / 4) +
                     nbits / 2;
