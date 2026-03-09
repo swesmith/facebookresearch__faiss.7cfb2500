@@ -1366,11 +1366,11 @@ size_t InvertedListScanner::scan_codes(
         idx_t* idxi,
         size_t k) const {
     if (!keep_max) {
-        using C = CMax<float, idx_t>;
+        using C = CMin<float, idx_t>;
         HeapResultHandler<C, false> handler(k, simi, idxi);
         return scan_codes(list_size, codes, ids, handler);
     } else {
-        using C = CMin<float, idx_t>;
+        using C = CMax<float, idx_t>;
         HeapResultHandler<C, false> handler(k, simi, idxi);
         return scan_codes(list_size, codes, ids, handler);
     }
