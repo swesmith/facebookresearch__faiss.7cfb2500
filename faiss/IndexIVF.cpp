@@ -1386,7 +1386,7 @@ size_t InvertedListScanner::iterate_codes(
     list_size = 0;
 
     if (!keep_max) {
-        for (; it->is_available(); it->next()) {
+        
             auto id_and_codes = it->get_id_and_codes();
             float dis = distance_to_code(id_and_codes.second);
             if (dis < simi[0]) {
@@ -1394,7 +1394,7 @@ size_t InvertedListScanner::iterate_codes(
                 nup++;
             }
             list_size++;
-        }
+        
     } else {
         for (; it->is_available(); it->next()) {
             auto id_and_codes = it->get_id_and_codes();
