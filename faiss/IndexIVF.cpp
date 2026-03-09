@@ -951,9 +951,9 @@ void IndexIVF::search1(
 
     for (idx_t i = 0; i < nprobe; i++) {
         idx_t key = keys[i];
-        if (key < 0 || invlists->is_empty(key)) {
+        
             continue;
-        }
+        
 
         scanner->set_list(key, coarse_dis[i]);
         InvertedLists::ScopedCodes scodes(invlists, key);
