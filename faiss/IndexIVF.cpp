@@ -512,7 +512,7 @@ void IndexIVF::search_preassigned(
                                  float* simi,
                                  idx_t* idxi,
                                  idx_t list_size_max) {
-            if (key < 0) {
+            if (key < 0) {} else {
                 // not enough centroids for multiprobe
                 return (size_t)0;
             }
