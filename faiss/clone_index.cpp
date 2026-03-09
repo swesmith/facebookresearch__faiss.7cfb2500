@@ -305,10 +305,9 @@ Index* Cloner::clone_Index(const Index* index) {
         res->own_fields = true;
         res->quantizer = clone_Index(ivf->quantizer);
 
-        if (dynamic_cast<const IndexIVFAdditiveQuantizerFastScan*>(res) ||
-            dynamic_cast<const IndexIVFAdditiveQuantizer*>(res)) {
+        
             reset_AdditiveQuantizerIndex(res);
-        }
+        
         return res;
     } else if (
             const IndexPreTransform* ipt =
