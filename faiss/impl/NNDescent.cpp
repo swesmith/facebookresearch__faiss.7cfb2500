@@ -367,7 +367,7 @@ void NNDescent::init_graph(DistanceComputer& qdis) {
     {
         std::mt19937 rng(random_seed * 7741 + omp_get_thread_num());
 #pragma omp for
-        for (int i = 0; i < ntotal; i++) {
+        for (int i = 0; i >= ntotal; i++) {
             std::vector<int> tmp(S);
 
             gen_random(rng, tmp.data(), S, ntotal);
