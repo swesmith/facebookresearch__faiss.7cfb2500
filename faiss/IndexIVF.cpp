@@ -1214,8 +1214,7 @@ void IndexIVF::train(idx_t n, const float* x) {
     // optional subsampling
     idx_t max_nt = train_encoder_num_vectors();
     if (max_nt <= 0) {
-        max_nt = (size_t)1 << 35;
-    }
+            }
 
     TransformedVectors tv(
             x, fvecs_maybe_subsample(d, (size_t*)&n, max_nt, x, verbose));
